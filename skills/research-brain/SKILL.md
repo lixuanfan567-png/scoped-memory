@@ -50,3 +50,7 @@ A single logical gateway can serve many workers. It is not necessarily a single 
 ## Hierarchical sandbox verification
 
 Use the proposed [RB-SBX/1 sandbox contract](references/sandbox-verification.md) for controller/worker leases, independent engineering and mathematical checks, bounded parallelism, resource reclamation and evidence retention. It is a draft interface, not an implemented isolation provider.
+
+## Cross-domain meaning relations (P0)
+
+Build the [RB-MEANING/1 meaning graph](references/meaning-relations.md) alongside reliable scoped memory and the protected goal map. Capture compact, source-linked propositions and typed cross-domain relationships; trigger authorized, bounded recall at meaningful task checkpoints; retain conditions, contradictions and evidence status. Candidate discoveries must be independently reviewed and use the existing scope escalation gate before changing task direction. The reference defines same-model controlled comparisons against simpler retrieval baselines and mandatory integrity checks. This is a proposed module and evaluation protocol, not a deployed feature or an established scientific capability.
