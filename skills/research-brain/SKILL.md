@@ -62,3 +62,7 @@ Use the [RB-LOOP/1 autonomy and interruption contract](references/autonomy-contr
 ## Fixed-workload process runtime (experimental V3)
 
 The [process runtime acceptance and negative-control report](references/process-v3-20261205.md) records actual Linux child-process isolation and integration tests for a fixed trusted hash workload. It is not a general agent sandbox. The control database can delay emergency stop; an independent owner-controlled latch and supervisor are mandatory production gates. Do not enable arbitrary code or replace existing scheduling based on these tests. The prior V2 reference is preserved.
+
+## Independent control and bounded language activation (experimental V4)
+
+The [V4 acceptance report](references/runtime-v4-20261205.md) records a separate owner stop channel, pidfd-tracked fixed-workload children, epoch fencing, completion quarantine and multilingual structural query recall from the trusted task activation hook. The 90 local synthetic regression tests passed; the language adapter is configurable phrase-to-feature mapping, not open-ended semantic understanding or autonomous discovery. Do not treat this as a deployed scheduler, general agent sandbox, or production safety guarantee. Private real-workflow validation remains required.
