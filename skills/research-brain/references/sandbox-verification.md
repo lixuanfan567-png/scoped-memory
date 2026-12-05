@@ -61,3 +61,25 @@ Use short periodic checkpoint digests plus independently retained controller ack
 Only an authenticated controller commits a reviewed result transactionally and idempotently against current goal/ledger revisions; preserve rejected and superseded decisions. Parallel child branches may have independent chains and converge by explicit evidence links rather than imposing a total order on all private working steps. Keep the event index compact, page detailed records only as needed, and reclaim ephemeral sandbox storage after durable evidence handoff. This is an event-sourced, centrally coordinated architecture with tamper-evident provenance, not a decentralized blockchain.
 
 Before production, test conflicting duplicate IDs, missing/reordered events, replay, forged identities, stale goal revisions, disconnection and recovery, interrupted commits, corrupt evidence, attempted history rewriting and missing tails against independent checkpoints, cross-project access denial, and measured context/disk overhead. Verify that the controller can reconstruct the accepted task state without rescanning entire histories. Current implementation status: proposed protocol only.
+
+## Layered gatekeepers and discovery feedback (RB-GATE/1)
+
+The controller generates each child station's versioned contract and a concise prompt from the same authoritative goal map. The prompt conveys intent; the trusted gateway outside the worker's writable environment enforces the contract. The child must not be able to edit the gate code or grant itself authority. Every consequential operation must pass the relevant gate before execution.
+
+| Gate | Responsibility |
+| --- | --- |
+| G0 identity and contract | Check authenticated station, lease, current goal and contract revisions. |
+| G1 goal and scope | Check the parent goal node and authorized task scope. Require evidence-linked escalation for a new direction; route uncertain semantic drift to independent review. |
+| G2 execution and permissions | Enforce actual tool, filesystem and network restrictions through the isolation provider. |
+| G3 resources and concurrency | Enforce quotas, delegation limits, bounded queues and lease expiry. |
+| G4 evidence and continuity | Check hashes, ownership, prior-memory lookup, scan cursor, sequence and durable checkpoints. |
+| G5 independent acceptance | Review frozen submissions against the preselected criteria; preserve negative results and dissent. |
+| G6 handoff and cleanup | Confirm durable evidence and acknowledgements before releasing temporary resources. |
+
+A discovery is welcome; unauthorized scope expansion is not. If a worker discovers an overlooked problem, counterexample, dependency, opportunity or defect that requires a new work direction, it submits a compact proposal to the controller with a unique ID, current goal revision, problem, evidence reference, impact on the parent task and requested scope. It may continue independently authorized work. The proposed new scope remains unavailable while pending.
+
+The controller analyzes the proposal and its dependencies, checks relevant memory and evidence, and records APPROVE, REJECT or DEFER with reasons. Approval adds only the explicitly approved scope to a new contract revision; it does not change the root goal, grant new operating-system privileges, or certify the hypothesis. Changes to the root goal require owner approval. A new scope must pass all other permission and acceptance gates. Rejected and deferred proposals are retained; deferred proposals can be returned to pending by the controller. A changed goal revision requires revalidation. A material change in the requested scope requires a new proposal.
+
+Each transition produces an authenticated compact RB-LEDGER/1 event with the station, goal and contract revisions, proposal ID, verdict and evidence reference. A worker cannot self-approve. The real gateway must enforce optimistic revision checks transactionally, authenticate the actor independently of their supplied text, and prevent bypass of its checks. A missing acknowledgement is not approval. Keep the event history compact; use deterministic checks for enforceable rules and independent semantic reviews at meaningful checkpoints, not continuous costly model polling.
+
+Reference implementation: [branch_gate.py](../scripts/branch_gate.py), with [unit tests](../scripts/test_branch_gate.py). Run from that directory: `python -m unittest -v`. Ten synthetic local tests passed for discovery without authorization, approval, rejection, defer/resume, stale revisions, duplicate/replayed submissions, unauthorized actors, missing evidence and scope mismatch. This is a pure state-transition prototype, not authentication, transactional persistence, actual sandbox isolation, semantic correctness, a deployed scheduler or proof of real multi-agent operation. Production must test the real gateway against bypasses, forged identities, crashes, concurrent commits, missed events and unauthorized operations. No private project data is included.
