@@ -58,3 +58,7 @@ Build the [RB-MEANING/1 meaning graph](references/meaning-relations.md) alongsid
 ## Event-driven autonomy and human control (P0)
 
 Use the [RB-LOOP/1 autonomy and interruption contract](references/autonomy-control.md) for completion-driven continuation, persisted human-priority pause/stop, independent supervisor enforcement, epoch-bound leases, explicit resume, bounded retries and resource budgets. Human stop is a mandatory gate; never let an autonomous event, restart or child completion clear it. This is a design specification; actual cancellation, scheduler integration and host enforcement require implementation and acceptance.
+
+## Fixed-workload process runtime (experimental V3)
+
+The [process runtime acceptance and negative-control report](references/process-v3-20261205.md) records actual Linux child-process isolation and integration tests for a fixed trusted hash workload. It is not a general agent sandbox. The control database can delay emergency stop; an independent owner-controlled latch and supervisor are mandatory production gates. Do not enable arbitrary code or replace existing scheduling based on these tests. The prior V2 reference is preserved.
