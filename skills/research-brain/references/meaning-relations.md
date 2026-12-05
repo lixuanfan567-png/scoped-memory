@@ -43,4 +43,4 @@ Initial engineering acceptance: prove bounded retrieval across several domains, 
 
 ## Status
 
-Specification only. Capture, graph indexes, event triggers, policy-enforced traversal, evaluation harness and real workflow integration still require implementation and testing. The existing scoped memory and audit modules are foundations, not evidence that RB-MEANING/1 is operational.
+A local [reference graph](../scripts/meaning_graph.py) now implements explicitly tagged units, versioned source readback, typed accepted relations, bounded traversal and revocable ownership-based read grants. Its [11 synthetic tests](../scripts/test_meaning_graph.py) passed on an independently rerun matching local copy; see the [engineering receipt and controlled pilot](meaning-pilot.md) for exact blob identities, measured byte counts, limitations and the proposed real-workflow evaluation. Automatic capture, task-event recall, candidate discovery, authenticated gateway integration, actual model-token evaluation and private real-workflow validation are not yet implemented or completed. The tests do not establish scientific discovery capability.
