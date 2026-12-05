@@ -1,0 +1,15 @@
+# Dated trace and research provenance (RB-TRACE/1, RB-PROVENANCE/1)
+
+Purpose: recover the exact next step without reloading the whole project or repeating abandoned work. The protected goal map remains authoritative.
+
+Every committed event carries an instance ID, monotonically increasing ledger sequence, prior hash, authenticated actor, task and applicable lease/contract revision, and UTC timestamp with a YYYY-MM-DD display suffix. A per-task index provides step order and previous task event; task identity persists across retries and dates. Attempts and operation IDs are distinct. Dates never determine execution order or lease validity. Flag clock regression; do not invent dates for legacy events. Index and event must commit atomically, with bounded cursor-based readback.
+
+A versioned research record binds to a task and exact event. Keep separately:
+- Source origin: external paper/document, own derivation/experiment, owner definition. Citation and exact locator (DOI/URL, version, section/page or run/artifact ID), evidence owner/ID/hash and retrieval status. Citation-only material is not a verified observation. Preserve the original source's claim and conditions separately from a proposed direction or interpretation.
+- Epistemic state: citation only, hypothesis, strong signal, observed result, failed test, refuted claim. Keep validation status and discipline-specific review evidence separate. An accepted workflow record or a matching hash is not scientific proof.
+- Disposition: candidate, continue, blocked, defer, abandon, archive; record why and the conditions for reopening. Never delete a negative result simply because a newer approach looks promising.
+- Compact statement, assumptions, limitations, predecessor, and next action. A review binds to a particular record version and evidence; new versions cannot inherit approval silently.
+
+Use original bytes in authorized storage. Verify selected materialized record metadata against its exact ledger event and verify referenced evidence hashes. A ledger checkpoint independently held by the owner is needed against history rollback or total rewriting. Do not export worker-private summaries or evidence without authorization. Do not load all history just to retrieve one task; load bounded trace pages, then selected record versions and original evidence as necessary. Retrieval should preserve failed directions, counterexamples and strong but unverified signals, not only positive findings.
+
+A local V7 candidate has passed nine new trace/provenance tests and 59 existing compatibility tests across two final batches. This does not establish production integration. Existing graph metadata has not yet migrated to the new bindings; lease-clock rollback and unsettled semantic requests across control epochs remain release blockers. Some denied requests lack a task link. Live semantic provider, independent AI audit, general sandbox and long-run real-workflow validation remain unaccepted. No private project data is included in this specification.
