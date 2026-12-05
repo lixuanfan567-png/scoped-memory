@@ -46,3 +46,7 @@ Use `memory_init_project`, `memory_open_task`, `memory_task_context`, `memory_re
 Test independent workers, read-only cross-owner references, unauthorized writes, duplicate and concurrent submissions, stale dependencies, forged evidence, partial reads, interruptions and restart, revocation, bounded context, and reconciliation of incomplete commits. Compare a long-running real workflow against a baseline: repeated scans, goal drift, recovery accuracy, context cost, evidence omissions and time to useful results. Use synthetic public fixtures; keep real project data private.
 
 A single logical gateway can serve many workers. It is not necessarily a single server; deployment requires durable storage, transactional commits, authentication, access controls, backup/restore and independent acceptance. Do not expose local stdio MCP directly to an untrusted network.
+
+## Hierarchical sandbox verification
+
+Use the proposed [RB-SBX/1 sandbox contract](references/sandbox-verification.md) for controller/worker leases, independent engineering and mathematical checks, bounded parallelism, resource reclamation and evidence retention. It is a draft interface, not an implemented isolation provider.
