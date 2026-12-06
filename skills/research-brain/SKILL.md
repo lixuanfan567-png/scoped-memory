@@ -66,3 +66,7 @@ The [process runtime acceptance and negative-control report](references/process-
 ## Independent control and bounded language activation (experimental V4)
 
 The [V4 acceptance report](references/runtime-v4-20261205.md) records a separate owner stop channel, pidfd-tracked fixed-workload children, epoch fencing, completion quarantine and multilingual structural query recall from the trusted task activation hook. The 90 local synthetic regression tests passed; the language adapter is configurable phrase-to-feature mapping, not open-ended semantic understanding or autonomous discovery. Do not treat this as a deployed scheduler, general agent sandbox, or production safety guarantee. Private real-workflow validation remains required.
+
+## Engineering continuity and recovery catalog (proposed)
+
+Use the [RB-CAT/1 engineering continuity catalog](references/engineering-continuity-catalog.md) to recover historical design levels, dependencies, implementation and acceptance status, prior problems and solutions, and reuse candidates. Preserve source provenance, unresolved gaps and versioned checkpoints. Keep actual project records local; the public reference is a workflow specification, not an implemented full-history recovery engine.
